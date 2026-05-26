@@ -1,0 +1,596 @@
+/* ===================================================================
+   FILE CSS UTAMA (dashboard_style.css)
+   Versi: 8.0 (Premium UI)
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* --- 1. Global & Variabel Warna (PREMIUM) --- */
+:root {
+     --primary-color: #1e293b;  /* Slate 800 (Lebih dalam, lebih elegan) */
+     --primary-hover: #334155;  /* Slate 700 */
+     --success-color: #059669;  /* Emerald 600 (Hijau premium) */
+     --danger-color: #e11d48;   /* Rose 600 (Merah tajam dan modern) */
+     --warning-color: #d97706;  /* Amber 600 */
+     --bg-light: #f8fafc;      /* Slate 50 */
+     --bg-white: #ffffff;
+     --text-dark: #0f172a;      /* Slate 900 */
+     --text-light: #64748b;     /* Slate 500 */
+     --border-color: #e2e8f0;  /* Slate 200 */
+     --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01); /* Soft, deep shadow */
+     --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05); /* Hover shadow */
+}
+
+body {
+     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+     background-color: var(--bg-light);
+     color: var(--text-dark);
+     margin: 0;
+     -webkit-font-smoothing: antialiased;
+     -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 2. Tata Letak Halaman (Layout) --- */
+.container {
+     max-width: 1200px;
+     margin: 20px auto;
+     padding: 20px;
+}
+
+.dashboard-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     background: var(--bg-white);
+     padding: 20px;
+     border-radius: 12px; /* Diperhalus */
+     box-shadow: var(--shadow);
+     margin-bottom: 20px;
+     /* [DIHAPUS] Animasi masuk halaman dihapus
+        opacity: 0; 
+        animation: fadeInSlideUp 0.8s ease-out forwards;
+        animation-delay: 0.1s; 
+     */
+}
+
+.card {
+     background: var(--bg-white);
+     padding: 25px;
+     border-radius: 12px; /* Diperhalus */
+     box-shadow: var(--shadow);
+     margin-bottom: 20px;
+     /* [DIHAPUS] Animasi masuk halaman dihapus
+        opacity: 0; 
+        animation: fadeInSlideUp 0.8s ease-out forwards;
+     */
+}
+
+.card-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     border-bottom: 1px solid var(--border-color); /* Dibuat lebih tipis */
+     padding-bottom: 15px;
+     margin-bottom: 20px;
+}
+
+/* --- 3. Elemen Header & Info --- */
+.header-user {
+     font-size: 1.5rem;
+     font-weight: 600;
+     color: var(--text-dark); 
+}
+.card-header .header-info h2 {
+     margin: 0;
+     color: var(--primary-color);
+}
+.card-header .header-info p {
+     margin: 5px 0 0;
+     color: var(--text-light);
+}
+.card-header .header-date {
+     font-size: 1.1rem;
+     font-weight: 600;
+     color: var(--text-dark);
+     text-align: right;
+}
+
+/* --- 4. Elemen Formulir (User Dashboard & Filter) --- */
+.form-meta-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+     gap: 20px;
+}
+.form-group {
+     display: flex;
+     flex-direction: column;
+}
+.form-group label {
+     margin-bottom: 8px;
+     font-weight: 500;
+     color: var(--text-light);
+     /* --- TAMBAHAN (Seksi 15) --- */
+     transition: color 0.3s ease, font-weight 0.3s ease;
+}
+.form-group input,
+.form-group select,
+.header-filter select,
+.header-filter input[type="date"] {
+     padding: 10px 12px;
+     border: 1px solid var(--border-color);
+     border-radius: 6px;
+     font-size: 1rem;
+     transition: border-color 0.2s, box-shadow 0.2s;
+     background-color: var(--bg-white);
+     color: var(--text-dark);
+}
+.form-group input:focus,
+.form-group select:focus,
+.header-filter select:focus,
+.header-filter input[type="date"]:focus {
+     outline: none;
+     border-color: var(--primary-color);
+     box-shadow: 0 0 0 3px rgba(74, 85, 104, 0.1); /* Efek Glow Fokus */
+}
+
+
+/* --- 5. Tabel Umum --- */
+.table-wrapper {
+     width: 100%;
+     overflow-x: auto; 
+}
+.data-table {
+     width: 100%;
+     border-collapse: collapse;
+}
+.data-table th, 
+.data-table td {
+     padding: 12px 15px;
+     text-align: left;
+     border-bottom: 1px solid var(--border-color); /* Border baru */
+     vertical-align: middle;
+     transition: background-color 0.4s ease, color 0.4s ease;
+}
+.data-table thead th {
+     background-color: var(--bg-light);
+     color: var(--text-light);
+     font-weight: 600;
+     text-transform: uppercase;
+     font-size: 0.85rem;
+}
+
+.data-table tbody tr:not(.subtotal-row):not(.biaya-row):not(.netto-row):not(.row-lunas):hover td {
+     background-color: #FDFDFD; /* Warna hover sangat tipis */
+}
+.data-table tbody tr.row-lunas:hover td {
+     background-color: #e6fcf0; /* Sedikit lebih gelap dari #f0fff4 */
+}
+
+
+/* --- 6. Input di Dalam Tabel (User Dashboard) --- */
+.data-table tbody input {
+     width: 95%;
+     border: 1px solid var(--border-color); /* Border baru */
+     border-radius: 4px;
+     font-size: 1rem;
+     padding: 12px 10px; 
+     box-sizing: border-box;
+}
+.data-table .row-total {
+     font-weight: 500;
+     text-align: right;
+}
+
+/* --- 7. Baris Grup & Total (Laporan Admin) --- */
+.data-table .subtotal-row td {
+     background-color: var(--bg-light);
+     font-weight: bold;
+     font-size: 1rem;
+     color: var(--text-dark);
+     text-align: right;
+     border-top: 2px solid var(--primary-color);
+}
+.data-table .subtotal-row .subtotal-label {
+     text-align: right;
+     padding-right: 20px;
+}
+.data-table .biaya-row td {
+     background-color: var(--bg-white);
+     font-weight: 500;
+}
+.data-table .biaya-row .biaya-label {
+     text-align: right;
+     padding-right: 20px;
+     font-style: italic;
+     color: var(--text-light);
+}
+
+.data-table .biaya-row input.biaya-input {
+     width: 100px;
+     font-weight: bold;
+     font-size: 1.1rem;
+     color: var(--danger-color); 
+     text-align: right;
+     border: none;
+     background-color: transparent;
+     border-bottom: 2px dashed var(--border-color); /* Border baru */
+     padding: 10px 5px;
+     transition: all 0.2s ease;
+     -moz-appearance: textfield;
+}
+.data-table .biaya-row input.biaya-input::-webkit-outer-spin-button,
+.data-table .biaya-row input.biaya-input::-webkit-inner-spin-button {
+     -webkit-appearance: none;
+     margin: 0;
+}
+.data-table .biaya-row input.biaya-input:focus {
+     outline: none;
+     border-bottom: 2px solid var(--danger-color);
+     background-color: var(--bg-light);
+}
+
+.data-table .netto-row td {
+     background-color: var(--bg-light);
+     font-weight: bold;
+     font-size: 1.1rem;
+     color: var(--success-color); /* Warna baru */
+}
+.data-table .netto-row .netto-label {
+     text-align: right;
+     padding-right: 20px;
+}
+
+/* --- 8. Tombol Aksi (Tambah, Hapus, Edit) --- */
+.col-aksi {
+     width: 60px;
+     text-align: center;
+}
+.col-aksi-edit {
+     width: 60px;
+     text-align: center;
+}
+.btn-add {
+     font-size: 2.2rem;
+     font-weight: bold;
+     color: var(--success-color); /* Warna baru */
+     text-decoration: none;
+     cursor: pointer;
+     line-height: 1;
+     display: inline-block;
+     transition: color 0.2s, transform 0.2s ease-out;
+}
+.btn-add:hover {
+    transform: scale(1.1); /* Efek membesar sedikit */
+}
+
+.btn-delete {
+     color: var(--danger-color); /* Warna baru */
+     cursor: pointer;
+     font-size: 1.5rem;
+     display: inline-block;
+     transition: color 0.2s, transform 0.2s ease-out;
+}
+.btn-delete:hover {
+     transform: scale(1.1); /* Efek membesar sedikit */
+}
+
+.btn-edit {
+     display: inline-block;
+     padding: 8px 14px;
+     background-color: var(--primary-color);
+     color: var(--bg-white);
+     text-decoration: none;
+     border-radius: 8px; /* More modern rounding */
+     font-size: 0.9rem;
+     font-weight: 600; /* Bolder for better readability */
+     box-shadow: var(--shadow);
+     transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-edit:hover {
+     background-color: var(--primary-hover);
+     transform: translateY(-2px);
+     box-shadow: var(--shadow-hover);
+}
+
+/* --- 9. Tombol & Link Lain-lain --- */
+.header-filter button:hover {
+     opacity: 0.9;
+}
+.submit-container {
+     text-align: right;
+     margin-top: 20px;
+}
+.btn-submit {
+     padding: 12px 30px;
+     font-size: 1rem;
+     font-weight: 600;
+     background-color: var(--success-color);
+     color: white;
+     border: none;
+     border-radius: 8px;
+     box-shadow: var(--shadow);
+     cursor: pointer;
+     transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-submit:hover {
+     background-color: #047857; /* Darker emerald */
+     transform: translateY(-2px);
+     box-shadow: var(--shadow-hover);
+}
+.logout-link {
+     display: block;
+     text-align: center;
+     margin-top: 40px;
+     color: var(--text-light);
+     text-decoration: none;
+     font-weight: 500;
+     transition: color 0.2s ease;
+}
+.logout-link:hover {
+     color: var(--danger-color); /* Warn it's a destructive action */
+}
+
+/* ===================================================================
+   --- 10. Halaman & Animasi Login (BASIC LOOK BARU) ---
+   =================================================================== */
+
+body.login-page {
+     background-color: var(--bg-light); /* <-- Menggunakan bg-light */
+     height: 100vh;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     margin: 0; 
+     padding: 0; 
+}
+
+.login-page .card {
+     max-width: 400px;
+     width: 90%;
+     text-align: center;
+     padding: 40px; /* Padding lebih besar */
+     margin-bottom: 0; 
+     /* [DIHAPUS] Animasi masuk halaman login dihapus
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInSlideUp 1s ease-out forwards; 
+        animation-delay: 0.1s; 
+     */
+}
+
+/* [DIHAPUS] Keyframe untuk animasi masuk halaman dihapus
+  @keyframes fadeInSlideUp {
+       from { opacity: 0; transform: translateY(20px); }
+       to { opacity: 1; transform: translateY(0); }
+  }
+*/
+
+.login-page .profile-icon {
+     font-size: 60px;
+     color: var(--primary-color); /* Warna baru */
+     margin-bottom: 20px;
+     transition: transform 0.4s ease-in-out;
+}
+.login-page .profile-icon:hover {
+     transform: scale(1.1);
+}
+
+.login-page .form-group input {
+     width: calc(100% - 24px); /* (12px padding kiri + 12px padding kanan) */
+     text-align: left;
+     margin-bottom: 15px;
+     transition: border-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.login-page .form-group input:focus {
+     border-color: var(--primary-color); /* Warna baru */
+     box-shadow: 0 0 0 3px rgba(74, 85, 104, 0.1); /* Efek Glow Fokus */
+     outline: none;
+}
+
+.login-page .btn-login,
+.login-page .login-tamua {
+     background-color: var(--primary-color); /* Warna baru */
+     color: white;
+     padding: 12px 20px;
+     border: none;
+     border-radius: 6px; /* Diperhalus */
+     cursor: pointer;
+     font-size: 16px;
+     width: 100%;
+     transition: background-color 0.4s ease-in-out, transform 0.2s ease-in-out;
+     margin-top: 10px;
+     text-decoration: none; 
+     display: inline-block;
+     box-sizing: border-box;
+}
+
+.login-page .btn-login:hover {
+     background-color: var(--text-dark); /* Warna hover baru */
+     transform: translateY(-2px);
+}
+
+.login-page .login-tamua {
+     background: none;
+     color: var(--primary-color); /* Warna baru */
+     border: 1px solid var(--border-color); /* Border baru */
+     margin-top: 15px;
+}
+
+.login-page .login-tamua:hover {
+     background-color: var(--bg-light); /* Warna hover baru */
+     border-color: var(--primary-color);
+     transform: translateY(-2px);
+}
+
+/* ===================================================================
+   --- 11. Style Checkbox Lunas ---
+   =================================================================== */
+
+.col-aksi-lunas { 
+     width: 60px;
+     text-align: center;
+     vertical-align: middle;
+}
+.lunas-checkbox { 
+     width: 13px;
+     height: 13px; 
+     cursor: pointer; 
+     vertical-align: middle;
+
+     /* --- MODIFIKASI ANIMASI --- */
+     transform-origin: center; /* Set titik tengah untuk animasi */
+     /* Transisi 'bouncy' (kenyal) */
+     transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- TAMBAHAN --- */
+/* Saat checkbox baru saja di-centang */
+.lunas-checkbox:checked {
+    transform: scale(1.15); /* "Pop" membesar */
+}
+
+/* --- TAMBAHAN --- */
+/* Saat mouse sedang menekan checkbox (sebelum dilepas) */
+.lunas-checkbox:active {
+    transform: scale(0.9); /* "Pop" mengecil */
+}
+
+.row-lunas { 
+     background-color: #f0fff4; 
+}
+.row-lunas td {
+     color: #555;
+     text-decoration: line-through;
+}
+
+/* ===================================================================
+   --- 12. Style Input "Rp" ---
+   =================================================================== */
+
+.data-table .biaya-row .biaya-input-cell {
+     display: flex;
+     justify-content: flex-end;
+     align-items: center;
+     padding-right: 5px; 
+}
+
+.data-table .biaya-row .biaya-input-cell span {
+     color: var(--danger-color); /* Warna baru */
+     font-weight: bold;
+     font-size: 1rem;
+     margin-right: 5px; 
+}
+
+
+/* ===================================================================
+   --- 13. Filter Header Rapi (Admin & User) ---
+   =================================================================== */
+
+.dashboard-header > .header-filter,
+.card > .header-filter {
+     display: flex;
+     flex-direction: column; 
+     align-items: flex-start;
+     gap: 10px; 
+     flex-grow: 1; 
+     margin: 0 20px;
+}
+.header-filter .filter-row {
+     display: flex;
+     align-items: center;
+     gap: 8px; 
+     width: 100%; 
+}
+.header-filter .filter-row label {
+     margin: 0; 
+     font-weight: 500;
+     color: var(--text-dark); /* Warna baru */
+     width: 120px; 
+     text-align: right;
+}
+.header-filter .filter-row input[type="date"] {
+     width: 160px; 
+}
+.header-filter button[type="submit"] {
+     padding: 8px 15px;
+     font-size: 0.9rem;
+     font-weight: bold;
+     align-self: flex-end; 
+     border-radius: 6px;
+     border: 1px solid var(--border-color);
+     background-color: #f0f0f0;
+     color: var(--text-dark);
+     cursor: pointer;
+     transition: background-color 0.2s;
+}
+.header-filter button[type="submit"]:hover {
+     background-color: #e0e0e0;
+     opacity: 1;
+}
+
+/* ===================================================================
+   --- 14. EFEK ANIMASI TAMBAHAN (Staggering) ---
+   =================================================================== */
+
+/* [DIHAPUS] Seluruh seksi ini dihapus karena
+  animasi utamanya sudah tidak ada.
+*/
+
+/* ===================================================================
+   --- 15. Animasi Interaksi Formulir (BARU) ---
+   =================================================================== */
+
+/* Saat ada elemen APAPUN di dalam .form-group yang di-fokus 
+  (misalnya input-nya), ubah style label-nya.
+*/
+.form-group:focus-within label {
+    color: var(--primary-color); /* Ubah warna jadi warna utama */
+    font-weight: 600;            /* Buat sedikit lebih tebal */
+}
+
+/* ===================================================================
+   --- 16. Animasi Baris Tabel (Tambah/Hapus) (BARU) ---
+   =================================================================== */
+
+/* Keyframe untuk baris baru yang masuk (muncul) */
+@keyframes rowFadeInSimple {
+    from { 
+         opacity: 0; 
+         transform: translateY(-10px); /* Muncul dari atas sedikit */
+    }
+    to { 
+         opacity: 1; 
+         transform: translateY(0);
+    }
+}
+
+/* Keyframe untuk baris yang dihapus (menghilang) */
+@keyframes rowFadeOutSimple {
+    from { 
+         opacity: 1; 
+         transform: scale(1);
+    }
+    to { 
+         opacity: 0; 
+         transform: scale(0.95); /* Sedikit mengecil saat hilang */
+    }
+}
+
+/* Kelas CSS yang akan Anda gunakan via JavaScript */
+.data-table tr.animasi-masuk {
+    animation: rowFadeInSimple 0.5s ease-out forwards;
+}
+
+.data-table tr.animasi-keluar {
+    animation: rowFadeOutSimple 0.4s ease-out forwards;
+}
+
+/* Kelas baru untuk memusatkan item */
+.container-grafik {
+  display: flex;
+  justify-content: center; /* Memusatkan secara horizontal */
+  align-items: center;     /* Memusatkan secara vertikal (opsional) */
+  width: 100%; 
+  height: 100vh;            /* Memastikan container ini mengisi lebar card */
+}
